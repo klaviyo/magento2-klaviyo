@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 <!-- BEGIN RELEASE NOTES -->
 ### [Unreleased]
+* Added ability to load quote_id parameters that are unmasked. This adds support for logged in sessions where a masked quote_id was not created
 
 #### Fixed
 - Added To Cart events now report $value as the cart's grand total after the add (in base currency, including tax and shipping), and AddedItemQuantity as the quantity added by that action rather than the cart line's total quantity.
