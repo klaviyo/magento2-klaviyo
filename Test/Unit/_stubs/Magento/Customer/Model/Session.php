@@ -9,10 +9,22 @@ if (!class_exists(\Magento\Customer\Model\Session::class, false)) {
         {
             return false;
         }
+
+        public function getCustomerId()
+        {
+            return null;
+        }
+
+        public function setBeforeAuthUrl($url)
+        {
+            return $this;
+        }
+
         public function getCustomer()
         {
             return null;
         }
+
         public function getCustomerData()
         {
             return null;
