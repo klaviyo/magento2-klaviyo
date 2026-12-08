@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Added To Cart events now report $value as the cart's grand total after the add (in base currency, including tax and shipping), and AddedItemQuantity as the quantity added by that action rather than the cart line's total quantity.
 - Abandoned-cart restore (`/reclaim/checkout/cart`) now merges guest quotes into a logged-in customer's quote through Magento's `loadCustomerQuote()` path. This stops quotes from being saved with `customer_id` set and `customer_is_guest = 1`, which blocked checkout with saved addresses (`Invalid customer address id`).
 - `kx_identifier_` restore links no longer treat a base64 customer id as a credential. A logged-out shopper is sent to login first. A logged-in shopper only restores their own active quote. A masked quote that belongs to another registered customer is ignored.
+- `/reclaim/checkout/email` is POST-only, requires Magento's form key from the storefront script, and returns only `{success: true|false}` instead of the full quote record.
 
 ### [5.2.0] - 2026-08-24
 

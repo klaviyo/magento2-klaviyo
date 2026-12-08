@@ -17,5 +17,20 @@ if (!class_exists(\Magento\Quote\Model\Quote::class, false)) {
         {
             return $this->customerId;
         }
+
+        public function setCustomerEmail($email)
+        {
+            return $this;
+        }
+
+        public function save()
+        {
+            return $this;
+        }
+
+        public function getData($key = '', $index = null)
+        {
+            return [];
+        }
     }
 }
