@@ -51,5 +51,7 @@ jobs:
         uses: php-actions/composer@v6
         with:
           dev: yes
+          # Pinned: "latest" moved to a PHP release that magento-coding-standard 39 does not support.
+          php_version: '8.3'
       - name: Run Magento Coding Standard via PHPCS
         run: vendor/bin/phpcs --standard=Magento2 --ignore="*/vendor/*" --severity=10 .
