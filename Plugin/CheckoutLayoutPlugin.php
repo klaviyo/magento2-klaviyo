@@ -52,6 +52,11 @@ class CheckoutLayoutPlugin
 
     public function afterProcess(\Magento\Checkout\Block\Checkout\LayoutProcessor $processor, $jsLayout)
     {
+        if (!$this->_klaviyoScopeSetting->isEnabled()) {
+            unset($jsLayout['components']['checkout']['children']['steps']['children']['klaviyo-checkout-step']);
+            return $jsLayout;
+        }
+
         if ($this->_klaviyoScopeSetting->getMobileConsentIsActive()) {
             $mobileConsentCheckbox = [
                 'component' => 'Magento_Ui/js/form/element/abstract',
