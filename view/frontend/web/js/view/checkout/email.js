@@ -4,6 +4,7 @@ define([
   'uiComponent',
   'mage/url',
   'jquery',
+  'mage/cookies',
   'domReady!'
 ], function (Component, url, $) {
   'use strict';
@@ -61,7 +62,8 @@ define([
         url: url.build('reclaim/checkout/email'),
         method: 'POST',
         data: {
-          'email': customer_email
+          'email': customer_email,
+          'form_key': $.mage.cookies.get('form_key')
         },
         success: function (data) {
           console.log('Klaviyo_Reclaim - Quote updated with customer email: ' + customer_email);

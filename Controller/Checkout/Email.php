@@ -2,10 +2,15 @@
 
 namespace Klaviyo\Reclaim\Controller\Checkout;
 
-class Email extends \Magento\Framework\App\Action\Action
+use Magento\Framework\App\Action\Action;
+use Magento\Framework\App\Action\Context;
+use Magento\Framework\App\Action\HttpPostActionInterface;
+use Magento\Framework\Controller\Result\JsonFactory;
+
+class Email extends Action implements HttpPostActionInterface
 {
     /**
-     * @var \Magento\Framework\Controller\Result\JsonFactory
+     * @var JsonFactory
      */
     protected $resultJsonFactory;
 
@@ -15,8 +20,8 @@ class Email extends \Magento\Framework\App\Action\Action
     protected $_objectManager;
 
     public function __construct(
-        \Magento\Framework\App\Action\Context $context,
-        \Magento\Framework\Controller\Result\JsonFactory $resultJsonFactory
+        Context $context,
+        JsonFactory $resultJsonFactory
     ) {
         parent::__construct($context);
         $this->resultJsonFactory = $resultJsonFactory;
@@ -28,7 +33,7 @@ class Email extends \Magento\Framework\App\Action\Action
      * is AJAX'd here after the email input changes. We look up the current
      * quote and save the email on it, since Magento doesn't do that on its own.
      *
-     * @return JSON
+     * @return \Magento\Framework\Controller\Result\Json
      */
     public function execute()
     {
@@ -36,14 +41,13 @@ class Email extends \Magento\Framework\App\Action\Action
         $quote = $this->_objectManager->create('Magento\Checkout\Model\Cart')->getQuote();
 
         $customer_email = $this->getRequest()->getParam('email');
-        // add email validation
         if (!filter_var($customer_email, FILTER_VALIDATE_EMAIL)) {
-            return;
+            return $result->setHttpResponseCode(400)->setData(['success' => false]);
         }
 
         $quote->setCustomerEmail($customer_email);
         $quote->save();
 
-        return $result->setData(['success' => $quote->getData()]);
+        return $result->setData(['success' => true]);
     }
 }
