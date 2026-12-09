@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 <!-- BEGIN RELEASE NOTES -->
 ### [Unreleased]
 
+#### Changed
+- Admin Web API routes for extension version, webhook secret, logs, and plugin settings now require Klaviyo ACL resources instead of `Magento_Backend::admin`. Custom-scoped credentials must include the Klaviyo config permission or those routes return 403.
+
 #### Fixed
 - Added To Cart events now report $value as the cart's grand total after the add (in base currency, including tax and shipping), and AddedItemQuantity as the quantity added by that action rather than the cart line's total quantity.
 - Abandoned-cart restore (`/reclaim/checkout/cart`) now merges guest quotes into a logged-in customer's quote through Magento's `loadCustomerQuote()` path. This stops quotes from being saved with `customer_id` set and `customer_is_guest = 1`, which blocked checkout with saved addresses (`Invalid customer address id`).
