@@ -6,7 +6,7 @@ define([
   'jquery',
   'mage/cookies',
   'domReady!'
-], function (Component, url, $, cookies) {
+], function (Component, url, $) {
   'use strict';
 
   // initialize the customerData prior to returning the component
@@ -63,7 +63,7 @@ define([
         method: 'POST',
         data: {
           'email': customer_email,
-          'form_key': cookies.get('form_key')
+          'form_key': $.mage.cookies.get('form_key')
         },
         success: function (data) {
           console.log('Klaviyo_Reclaim - Quote updated with customer email: ' + customer_email);
