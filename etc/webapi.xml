@@ -58,18 +58,21 @@
         <service class="Klaviyo\Reclaim\Api\ReclaimInterface" method="getLog"/>
         <resources>
             <resource ref="Klaviyo_Reclaim::config"/>
+            <resource ref="Magento_Newsletter::subscriber"/>
         </resources>
     </route>
     <route url="/V1/klaviyo/reclaim/log" method="POST">
         <service class="Klaviyo\Reclaim\Api\ReclaimInterface" method="appendLog"/>
         <resources>
             <resource ref="Klaviyo_Reclaim::config"/>
+            <resource ref="Magento_Newsletter::subscriber"/>
         </resources>
     </route>
     <route url="/V1/klaviyo/reclaim/log/clean" method="POST">
         <service class="Klaviyo\Reclaim\Api\ReclaimInterface" method="cleanLog"/>
         <resources>
             <resource ref="Klaviyo_Reclaim::config"/>
+            <resource ref="Magento_Newsletter::subscriber"/>
         </resources>
     </route>
     <route url="/V1/klaviyo/reclaim/plugin-settings" method="GET">
