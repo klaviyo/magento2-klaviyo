@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 #### Changed
 - Admin Web API routes for extension version, webhook secret, logs, and plugin settings now require Klaviyo ACL resources instead of `Magento_Backend::admin`. Custom-scoped credentials must include the Klaviyo config permission or those routes return 403.
+- Updated Klaviyo V3 API revision to 2026-10-15.
 
 #### Fixed
 - Added To Cart events now report $value as the cart's grand total after the add (in base currency, including tax and shipping), and AddedItemQuantity as the quantity added by that action rather than the cart line's total quantity.
