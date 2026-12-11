@@ -1,0 +1,22 @@
+<?php
+/** @var \Klaviyo\Reclaim\Block\Initialize $block */
+/** @var \Magento\Framework\View\Helper\SecureHtmlRenderer $secureRenderer */
+?>
+<?php if (!$block->isKlaviyoEnabled()): ?>
+    <?php
+    $script = <<<'JS'
+if (typeof require === 'function' && typeof require.config === 'function') {
+    require.config({
+        config: {
+            mixins: {
+                'Magento_Checkout/js/model/shipping-save-processor/payload-extender': {
+                    'Klaviyo_Reclaim/js/mixin/shipping-payload-extender-mixin': false
+                }
+            }
+        }
+    });
+}
+JS;
+    ?>
+    <?= /* @noEscape */ $secureRenderer->renderTag('script', [], $script, false) ?>
+<?php endif; ?>
