@@ -1,5 +1,8 @@
 <page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
     <body>
+        <referenceBlock name="head.additional">
+            <block class="Klaviyo\Reclaim\Block\Initialize" template="Klaviyo_Reclaim::checkout/requirejs.phtml" name="klaviyo.checkout.requirejs" />
+        </referenceBlock>
         <referenceContainer name="header.container">
             <block class="Klaviyo\Reclaim\Block\Initialize" template="analytics/initialize.phtml" name="klaviyo.initialize" />
         </referenceContainer>

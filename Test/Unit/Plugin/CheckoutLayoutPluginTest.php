@@ -43,6 +43,7 @@ class CheckoutLayoutPluginTest extends TestCase
         $mock = $this->getMockBuilder(ScopeSetting::class)
             ->disableOriginalConstructor()
             ->getMock();
+        $mock->method('isEnabled')->willReturn('1');
         $mock->method('getMobileConsentIsActive')->willReturn($mobileActive ? '1' : null);
         $mock->method('getMobileConsentLabelText')->willReturn('Mobile Label');
         $mock->method('getMobileConsentText')->willReturn('Mobile Description');
